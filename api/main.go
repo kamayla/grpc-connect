@@ -53,14 +53,9 @@ func main() {
 	)
 	mux.Handle(path, handler)
 
-	p := new(http.Protocols)
-	p.SetHTTP1(true)
-	// Use h2c so we can serve HTTP/2 without TLS.
-	p.SetUnencryptedHTTP2(true)
 	s := http.Server{
-		Addr:      "localhost:8080",
-		Handler:   mux,
-		Protocols: p,
+		Addr:    "localhost:8080",
+		Handler: mux,
 	}
 	s.ListenAndServe()
 }
