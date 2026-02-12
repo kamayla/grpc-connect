@@ -35,11 +35,20 @@ const (
 const (
 	// GreetServiceGreetProcedure is the fully-qualified name of the GreetService's Greet RPC.
 	GreetServiceGreetProcedure = "/api_proto.v1.GreetService/Greet"
+	// GreetServiceSuckProcedure is the fully-qualified name of the GreetService's Suck RPC.
+	GreetServiceSuckProcedure = "/api_proto.v1.GreetService/Suck"
+	// GreetServiceHooooooProcedure is the fully-qualified name of the GreetService's Hoooooo RPC.
+	GreetServiceHooooooProcedure = "/api_proto.v1.GreetService/Hoooooo"
+	// GreetServiceFooooProcedure is the fully-qualified name of the GreetService's Foooo RPC.
+	GreetServiceFooooProcedure = "/api_proto.v1.GreetService/Foooo"
 )
 
 // GreetServiceClient is a client for the api_proto.v1.GreetService service.
 type GreetServiceClient interface {
 	Greet(context.Context, *v1.GreetRequest) (*v1.GreetResponse, error)
+	Suck(context.Context, *v1.SuckRequest) (*v1.SuckResponse, error)
+	Hoooooo(context.Context, *v1.HooooooRequest) (*v1.HooooooResponse, error)
+	Foooo(context.Context, *v1.FooooRequest) (*v1.FooooResponse, error)
 }
 
 // NewGreetServiceClient constructs a client for the api_proto.v1.GreetService service. By default,
@@ -59,12 +68,33 @@ func NewGreetServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 			connect.WithSchema(greetServiceMethods.ByName("Greet")),
 			connect.WithClientOptions(opts...),
 		),
+		suck: connect.NewClient[v1.SuckRequest, v1.SuckResponse](
+			httpClient,
+			baseURL+GreetServiceSuckProcedure,
+			connect.WithSchema(greetServiceMethods.ByName("Suck")),
+			connect.WithClientOptions(opts...),
+		),
+		hoooooo: connect.NewClient[v1.HooooooRequest, v1.HooooooResponse](
+			httpClient,
+			baseURL+GreetServiceHooooooProcedure,
+			connect.WithSchema(greetServiceMethods.ByName("Hoooooo")),
+			connect.WithClientOptions(opts...),
+		),
+		foooo: connect.NewClient[v1.FooooRequest, v1.FooooResponse](
+			httpClient,
+			baseURL+GreetServiceFooooProcedure,
+			connect.WithSchema(greetServiceMethods.ByName("Foooo")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // greetServiceClient implements GreetServiceClient.
 type greetServiceClient struct {
-	greet *connect.Client[v1.GreetRequest, v1.GreetResponse]
+	greet   *connect.Client[v1.GreetRequest, v1.GreetResponse]
+	suck    *connect.Client[v1.SuckRequest, v1.SuckResponse]
+	hoooooo *connect.Client[v1.HooooooRequest, v1.HooooooResponse]
+	foooo   *connect.Client[v1.FooooRequest, v1.FooooResponse]
 }
 
 // Greet calls api_proto.v1.GreetService.Greet.
@@ -76,9 +106,39 @@ func (c *greetServiceClient) Greet(ctx context.Context, req *v1.GreetRequest) (*
 	return nil, err
 }
 
+// Suck calls api_proto.v1.GreetService.Suck.
+func (c *greetServiceClient) Suck(ctx context.Context, req *v1.SuckRequest) (*v1.SuckResponse, error) {
+	response, err := c.suck.CallUnary(ctx, connect.NewRequest(req))
+	if response != nil {
+		return response.Msg, err
+	}
+	return nil, err
+}
+
+// Hoooooo calls api_proto.v1.GreetService.Hoooooo.
+func (c *greetServiceClient) Hoooooo(ctx context.Context, req *v1.HooooooRequest) (*v1.HooooooResponse, error) {
+	response, err := c.hoooooo.CallUnary(ctx, connect.NewRequest(req))
+	if response != nil {
+		return response.Msg, err
+	}
+	return nil, err
+}
+
+// Foooo calls api_proto.v1.GreetService.Foooo.
+func (c *greetServiceClient) Foooo(ctx context.Context, req *v1.FooooRequest) (*v1.FooooResponse, error) {
+	response, err := c.foooo.CallUnary(ctx, connect.NewRequest(req))
+	if response != nil {
+		return response.Msg, err
+	}
+	return nil, err
+}
+
 // GreetServiceHandler is an implementation of the api_proto.v1.GreetService service.
 type GreetServiceHandler interface {
 	Greet(context.Context, *v1.GreetRequest) (*v1.GreetResponse, error)
+	Suck(context.Context, *v1.SuckRequest) (*v1.SuckResponse, error)
+	Hoooooo(context.Context, *v1.HooooooRequest) (*v1.HooooooResponse, error)
+	Foooo(context.Context, *v1.FooooRequest) (*v1.FooooResponse, error)
 }
 
 // NewGreetServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -94,10 +154,34 @@ func NewGreetServiceHandler(svc GreetServiceHandler, opts ...connect.HandlerOpti
 		connect.WithSchema(greetServiceMethods.ByName("Greet")),
 		connect.WithHandlerOptions(opts...),
 	)
+	greetServiceSuckHandler := connect.NewUnaryHandlerSimple(
+		GreetServiceSuckProcedure,
+		svc.Suck,
+		connect.WithSchema(greetServiceMethods.ByName("Suck")),
+		connect.WithHandlerOptions(opts...),
+	)
+	greetServiceHooooooHandler := connect.NewUnaryHandlerSimple(
+		GreetServiceHooooooProcedure,
+		svc.Hoooooo,
+		connect.WithSchema(greetServiceMethods.ByName("Hoooooo")),
+		connect.WithHandlerOptions(opts...),
+	)
+	greetServiceFooooHandler := connect.NewUnaryHandlerSimple(
+		GreetServiceFooooProcedure,
+		svc.Foooo,
+		connect.WithSchema(greetServiceMethods.ByName("Foooo")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/api_proto.v1.GreetService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case GreetServiceGreetProcedure:
 			greetServiceGreetHandler.ServeHTTP(w, r)
+		case GreetServiceSuckProcedure:
+			greetServiceSuckHandler.ServeHTTP(w, r)
+		case GreetServiceHooooooProcedure:
+			greetServiceHooooooHandler.ServeHTTP(w, r)
+		case GreetServiceFooooProcedure:
+			greetServiceFooooHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -109,4 +193,16 @@ type UnimplementedGreetServiceHandler struct{}
 
 func (UnimplementedGreetServiceHandler) Greet(context.Context, *v1.GreetRequest) (*v1.GreetResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("api_proto.v1.GreetService.Greet is not implemented"))
+}
+
+func (UnimplementedGreetServiceHandler) Suck(context.Context, *v1.SuckRequest) (*v1.SuckResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("api_proto.v1.GreetService.Suck is not implemented"))
+}
+
+func (UnimplementedGreetServiceHandler) Hoooooo(context.Context, *v1.HooooooRequest) (*v1.HooooooResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("api_proto.v1.GreetService.Hoooooo is not implemented"))
+}
+
+func (UnimplementedGreetServiceHandler) Foooo(context.Context, *v1.FooooRequest) (*v1.FooooResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("api_proto.v1.GreetService.Foooo is not implemented"))
 }

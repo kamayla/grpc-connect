@@ -17,6 +17,42 @@ message GreetResponse {
   string greeting = 1;
 }
 
+message SuckRequest {
+  string name = 1 [(buf.validate.field).string = {
+    min_len: 1,
+    max_len: 2,
+  }];
+}
+
+message SuckResponse {
+  string suck = 1;
+}
+
+message HooooooRequest {
+  string name = 1 [(buf.validate.field).string = {
+    min_len: 1,
+    max_len: 2,
+  }];
+}
+
+message HooooooResponse {
+  string hoooooo = 1;
+}
+
+message FooooRequest {
+  string name = 1 [(buf.validate.field).string = {
+    min_len: 1,
+    max_len: 2,
+  }];
+}
+
+message FooooResponse {
+  string foobar = 1;
+}
+
 service GreetService {
   rpc Greet(GreetRequest) returns (GreetResponse) {}
+  rpc Suck(SuckRequest) returns (SuckResponse) {}
+  rpc Hoooooo(HooooooRequest) returns (HooooooResponse) {}
+  rpc Foooo(FooooRequest) returns (FooooResponse) {}
 }

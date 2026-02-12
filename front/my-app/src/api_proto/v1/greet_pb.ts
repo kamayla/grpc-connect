@@ -11,7 +11,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file api_proto/v1/greet.proto.
  */
 export const file_api_proto_v1_greet: GenFile = /*@__PURE__*/
-  fileDesc("ChhhcGlfcHJvdG8vdjEvZ3JlZXQucHJvdG8SDGFwaV9wcm90by52MSInCgxHcmVldFJlcXVlc3QSFwoEbmFtZRgBIAEoCUIJukgGcgQQARgCIiEKDUdyZWV0UmVzcG9uc2USEAoIZ3JlZXRpbmcYASABKAkyUgoMR3JlZXRTZXJ2aWNlEkIKBUdyZWV0EhouYXBpX3Byb3RvLnYxLkdyZWV0UmVxdWVzdBobLmFwaV9wcm90by52MS5HcmVldFJlc3BvbnNlIgBCiQEKEGNvbS5hcGlfcHJvdG8udjFCCkdyZWV0UHJvdG9QAVocYXBpL2FwaV9wcm90by92MTthcGlfcHJvdG92MaICA0FYWKoCC0FwaVByb3RvLlYxygILQXBpUHJvdG9cVjHiAhdBcGlQcm90b1xWMVxHUEJNZXRhZGF0YeoCDEFwaVByb3RvOjpWMWIGcHJvdG8z", [file_buf_validate_validate]);
+  fileDesc("ChhhcGlfcHJvdG8vdjEvZ3JlZXQucHJvdG8SDGFwaV9wcm90by52MSInCgxHcmVldFJlcXVlc3QSFwoEbmFtZRgBIAEoCUIJukgGcgQQARgCIiEKDUdyZWV0UmVzcG9uc2USEAoIZ3JlZXRpbmcYASABKAkiJgoLU3Vja1JlcXVlc3QSFwoEbmFtZRgBIAEoCUIJukgGcgQQARgCIhwKDFN1Y2tSZXNwb25zZRIMCgRzdWNrGAEgASgJIikKDkhvb29vb29SZXF1ZXN0EhcKBG5hbWUYASABKAlCCbpIBnIEEAEYAiIiCg9Ib29vb29vUmVzcG9uc2USDwoHaG9vb29vbxgBIAEoCSInCgxGb29vb1JlcXVlc3QSFwoEbmFtZRgBIAEoCUIJukgGcgQQARgCIh8KDUZvb29vUmVzcG9uc2USDgoGZm9vYmFyGAEgASgJMqECCgxHcmVldFNlcnZpY2USQgoFR3JlZXQSGi5hcGlfcHJvdG8udjEuR3JlZXRSZXF1ZXN0GhsuYXBpX3Byb3RvLnYxLkdyZWV0UmVzcG9uc2UiABI/CgRTdWNrEhkuYXBpX3Byb3RvLnYxLlN1Y2tSZXF1ZXN0GhouYXBpX3Byb3RvLnYxLlN1Y2tSZXNwb25zZSIAEkgKB0hvb29vb28SHC5hcGlfcHJvdG8udjEuSG9vb29vb1JlcXVlc3QaHS5hcGlfcHJvdG8udjEuSG9vb29vb1Jlc3BvbnNlIgASQgoFRm9vb28SGi5hcGlfcHJvdG8udjEuRm9vb29SZXF1ZXN0GhsuYXBpX3Byb3RvLnYxLkZvb29vUmVzcG9uc2UiAEKJAQoQY29tLmFwaV9wcm90by52MUIKR3JlZXRQcm90b1ABWhxhcGkvYXBpX3Byb3RvL3YxO2FwaV9wcm90b3YxogIDQVhYqgILQXBpUHJvdG8uVjHKAgtBcGlQcm90b1xWMeICF0FwaVByb3RvXFYxXEdQQk1ldGFkYXRh6gIMQXBpUHJvdG86OlYxYgZwcm90bzM", [file_buf_validate_validate]);
 
 /**
  * @generated from message api_proto.v1.GreetRequest
@@ -48,6 +48,108 @@ export const GreetResponseSchema: GenMessage<GreetResponse> = /*@__PURE__*/
   messageDesc(file_api_proto_v1_greet, 1);
 
 /**
+ * @generated from message api_proto.v1.SuckRequest
+ */
+export type SuckRequest = Message<"api_proto.v1.SuckRequest"> & {
+  /**
+   * @generated from field: string name = 1;
+   */
+  name: string;
+};
+
+/**
+ * Describes the message api_proto.v1.SuckRequest.
+ * Use `create(SuckRequestSchema)` to create a new message.
+ */
+export const SuckRequestSchema: GenMessage<SuckRequest> = /*@__PURE__*/
+  messageDesc(file_api_proto_v1_greet, 2);
+
+/**
+ * @generated from message api_proto.v1.SuckResponse
+ */
+export type SuckResponse = Message<"api_proto.v1.SuckResponse"> & {
+  /**
+   * @generated from field: string suck = 1;
+   */
+  suck: string;
+};
+
+/**
+ * Describes the message api_proto.v1.SuckResponse.
+ * Use `create(SuckResponseSchema)` to create a new message.
+ */
+export const SuckResponseSchema: GenMessage<SuckResponse> = /*@__PURE__*/
+  messageDesc(file_api_proto_v1_greet, 3);
+
+/**
+ * @generated from message api_proto.v1.HooooooRequest
+ */
+export type HooooooRequest = Message<"api_proto.v1.HooooooRequest"> & {
+  /**
+   * @generated from field: string name = 1;
+   */
+  name: string;
+};
+
+/**
+ * Describes the message api_proto.v1.HooooooRequest.
+ * Use `create(HooooooRequestSchema)` to create a new message.
+ */
+export const HooooooRequestSchema: GenMessage<HooooooRequest> = /*@__PURE__*/
+  messageDesc(file_api_proto_v1_greet, 4);
+
+/**
+ * @generated from message api_proto.v1.HooooooResponse
+ */
+export type HooooooResponse = Message<"api_proto.v1.HooooooResponse"> & {
+  /**
+   * @generated from field: string hoooooo = 1;
+   */
+  hoooooo: string;
+};
+
+/**
+ * Describes the message api_proto.v1.HooooooResponse.
+ * Use `create(HooooooResponseSchema)` to create a new message.
+ */
+export const HooooooResponseSchema: GenMessage<HooooooResponse> = /*@__PURE__*/
+  messageDesc(file_api_proto_v1_greet, 5);
+
+/**
+ * @generated from message api_proto.v1.FooooRequest
+ */
+export type FooooRequest = Message<"api_proto.v1.FooooRequest"> & {
+  /**
+   * @generated from field: string name = 1;
+   */
+  name: string;
+};
+
+/**
+ * Describes the message api_proto.v1.FooooRequest.
+ * Use `create(FooooRequestSchema)` to create a new message.
+ */
+export const FooooRequestSchema: GenMessage<FooooRequest> = /*@__PURE__*/
+  messageDesc(file_api_proto_v1_greet, 6);
+
+/**
+ * @generated from message api_proto.v1.FooooResponse
+ */
+export type FooooResponse = Message<"api_proto.v1.FooooResponse"> & {
+  /**
+   * @generated from field: string foobar = 1;
+   */
+  foobar: string;
+};
+
+/**
+ * Describes the message api_proto.v1.FooooResponse.
+ * Use `create(FooooResponseSchema)` to create a new message.
+ */
+export const FooooResponseSchema: GenMessage<FooooResponse> = /*@__PURE__*/
+  messageDesc(file_api_proto_v1_greet, 7);
+
+/**
  * @generated from service api_proto.v1.GreetService
  */
 export const GreetService: GenService<{
@@ -58,6 +160,30 @@ export const GreetService: GenService<{
     methodKind: "unary";
     input: typeof GreetRequestSchema;
     output: typeof GreetResponseSchema;
+  },
+  /**
+   * @generated from rpc api_proto.v1.GreetService.Suck
+   */
+  suck: {
+    methodKind: "unary";
+    input: typeof SuckRequestSchema;
+    output: typeof SuckResponseSchema;
+  },
+  /**
+   * @generated from rpc api_proto.v1.GreetService.Hoooooo
+   */
+  hoooooo: {
+    methodKind: "unary";
+    input: typeof HooooooRequestSchema;
+    output: typeof HooooooResponseSchema;
+  },
+  /**
+   * @generated from rpc api_proto.v1.GreetService.Foooo
+   */
+  foooo: {
+    methodKind: "unary";
+    input: typeof FooooRequestSchema;
+    output: typeof FooooResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_api_proto_v1_greet, 0);
